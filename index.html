@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LOR — Autocuidado pra vida real</title>
+<meta name="description" content="Moda fitness feminina pra mulher que está no caminho. Do treino ao mundo, sem precisar trocar.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:wght@200;300;400;500&display=swap" rel="stylesheet">
+
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --terra:    #C8612A;   /* terracota da imagem enviada */
+  --terra2:   #B8512A;   /* terracota um pouco mais escuro para hover */
+  --mostarda: #C8920A;
+  --branco:   #FAFAF8;   /* fundo principal — quase branco com levíssimo calor */
+  --creme:    #F4EDE0;   /* creme suave para seções alternadas */
+  --creme2:   #EDE0CC;   /* creme mais marcado para cards */
+  --texto:    #3D2A1A;   /* marrom médio para texto principal */
+  --texto2:   #7A5A42;   /* marrom claro para texto secundário */
+  --linha:    rgba(61,42,26,0.1);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--branco);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  color: var(--texto);
+  font-size: 15px;
+  line-height: 1.75;
+  overflow-x: hidden;
+}
+
+/* ── WHATSAPP FIXO ── */
+.wa-fixo {
+  position: fixed;
+  bottom: 24px;
+  right: 20px;
+  z-index: 999;
+  background: #25D366;
+  color: #fff;
+  border-radius: 50px;
+  padding: 13px 20px 13px 16px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 500;
+  font-family: 'DM Sans', sans-serif;
+  letter-spacing: 0.02em;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.14);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.wa-fixo:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(0,0,0,0.18); }
+.wa-fixo svg { flex-shrink: 0; }
+
+/* ══════════════════════════════
+   1 · HERO — terracota da imagem
+══════════════════════════════ */
+.hero {
+  min-height: 100svh;
+  background: #C8612A;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 40px 32px 48px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* textura sutil de luz */
+.hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 60% 50% at 80% 20%, rgba(255,255,255,0.08), transparent 60%),
+    radial-gradient(ellipse 50% 60% at 10% 80%, rgba(168,50,10,0.25), transparent 55%);
+  pointer-events: none;
+}
+
+.hero-topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative; z-index: 1;
+}
+
+.hero-label {
+  font-size: 9px;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: rgba(250,247,242,0.65);
+}
+
+.hero-insta {
+  font-size: 11px;
+  color: rgba(250,247,242,0.5);
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.hero-insta:hover { color: rgba(250,247,242,0.9); }
+
+.hero-centro {
+  position: relative; z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.hero-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 300;
+  font-size: clamp(104px, 29vw, 210px);
+  letter-spacing: 0.1em;
+  color: #FAFAF8;
+  line-height: 0.88;
+  display: block;
+}
+
+.hero-divisor {
+  width: 56px;
+  height: 1px;
+  background: rgba(250,247,242,0.4);
+  margin: 28px 0 20px;
+}
+
+.hero-tagline {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: clamp(18px, 4vw, 25px);
+  color: rgba(250,247,242,0.88);
+  letter-spacing: 0.04em;
+  margin-bottom: 44px;
+}
+
+.hero-cta {
+  display: inline-block;
+  background: #FAFAF8;
+  color: var(--terra);
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  padding: 15px 32px;
+  border-radius: 2px;
+  transition: background 0.2s, color 0.2s;
+}
+.hero-cta:hover {
+  background: var(--texto);
+  color: #FAFAF8;
+}
+
+.hero-base {
+  position: relative; z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+.hero-cidade {
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  color: rgba(250,247,242,0.28);
+  line-height: 1.6;
+}
+
+.hero-scroll-linha {
+  width: 1px;
+  height: 28px;
+  background: rgba(250,247,242,0.2);
+  animation: pulse 2.4s ease-in-out infinite;
+}
+@keyframes pulse { 0%,100%{opacity:.2} 50%{opacity:.55} }
+
+/* ══════════════════════════════
+   2 · MANIFESTO — branco quente
+══════════════════════════════ */
+.manifesto {
+  padding: 88px 32px;
+  background: var(--branco);
+}
+
+.s-eyebrow {
+  font-size: 9px;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--terra);
+  display: block;
+  margin-bottom: 28px;
+  opacity: 0.75;
+}
+
+.manifesto-titulo {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 300;
+  font-size: clamp(26px, 6vw, 42px);
+  color: var(--texto);
+  line-height: 1.18;
+  margin-bottom: 32px;
+}
+.manifesto-titulo em { font-style: italic; color: var(--terra); }
+
+.manifesto-corpo {
+  font-size: 15px;
+  color: var(--texto2);
+  line-height: 1.85;
+  max-width: 560px;
+  margin-bottom: 22px;
+}
+
+.manifesto-frase {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: clamp(19px, 4vw, 26px);
+  color: var(--terra);
+  line-height: 1.4;
+  margin: 36px 0 0;
+  padding-left: 18px;
+  border-left: 2px solid var(--mostarda);
+  max-width: 480px;
+}
+
+/* ══════════════════════════════
+   3 · COLEÇÃO — creme suave
+══════════════════════════════ */
+.colecao {
+  background: var(--creme);
+  padding: 88px 32px;
+}
+
+.colecao-titulo {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 300;
+  font-size: clamp(28px, 6vw, 42px);
+  color: var(--texto);
+  line-height: 1.18;
+  margin-bottom: 8px;
+}
+.colecao-titulo em { font-style: italic; color: var(--terra); }
+
+.colecao-sub {
+  font-size: 12px;
+  color: var(--texto2);
+  letter-spacing: 0.04em;
+  margin-bottom: 48px;
+  opacity: 0.7;
+}
+
+.colecao-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+@media (min-width: 600px) {
+  .colecao-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+.peca-card {
+  background: var(--branco);
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--linha);
+  display: flex;
+  flex-direction: column;
+}
+
+.peca-cor {
+  height: 130px;
+  width: 100%;
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  padding: 10px 12px;
+}
+
+.peca-badge {
+  font-size: 8px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(250,247,242,0.8);
+  background: rgba(0,0,0,0.18);
+  padding: 3px 8px;
+  border-radius: 2px;
+}
+
+.peca-info {
+  padding: 14px 14px 16px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.peca-nome {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 17px;
+  font-weight: 300;
+  color: var(--texto);
+  display: block;
+  margin-bottom: 3px;
+}
+
+.peca-desc {
+  font-size: 11px;
+  color: var(--texto2);
+  letter-spacing: 0.03em;
+  flex: 1;
+  margin-bottom: 12px;
+  opacity: 0.7;
+}
+
+.peca-preco {
+  font-size: 13px;
+  color: var(--terra);
+  display: block;
+  margin-bottom: 12px;
+  letter-spacing: 0.03em;
+}
+
+.peca-btn {
+  display: block;
+  text-align: center;
+  background: transparent;
+  border: 1px solid var(--linha);
+  color: var(--texto);
+  text-decoration: none;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding: 10px;
+  border-radius: 2px;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+.peca-btn:hover {
+  background: var(--terra);
+  border-color: var(--terra);
+  color: #FAFAF8;
+}
+
+/* ══════════════════════════════
+   4 · DIFERENCIAIS — branco
+══════════════════════════════ */
+.diferenciais {
+  background: var(--branco);
+  padding: 88px 32px;
+}
+
+.diferenciais-titulo {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 300;
+  font-size: clamp(26px, 5.5vw, 40px);
+  color: var(--texto);
+  line-height: 1.2;
+  margin-bottom: 48px;
+}
+.diferenciais-titulo em { font-style: italic; color: var(--terra); }
+
+.pilares { display: flex; flex-direction: column; }
+
+.pilar {
+  padding: 26px 0;
+  border-bottom: 1px solid var(--linha);
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+}
+.pilar:first-child { border-top: 1px solid var(--linha); }
+
+.pilar-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 36px;
+  font-weight: 300;
+  color: var(--creme2);
+  line-height: 1;
+  flex-shrink: 0;
+  min-width: 44px;
+}
+
+.pilar-conteudo { flex: 1; }
+
+.pilar-nome {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--texto);
+  letter-spacing: 0.04em;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.pilar-desc {
+  font-size: 14px;
+  color: var(--texto2);
+  line-height: 1.75;
+}
+
+/* ══════════════════════════════
+   5 · DEPOIMENTOS — creme
+══════════════════════════════ */
+.depoimentos {
+  background: var(--creme);
+  padding: 88px 32px;
+}
+
+.depoimentos-titulo {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 300;
+  font-size: clamp(26px, 5.5vw, 40px);
+  color: var(--texto);
+  line-height: 1.2;
+  margin-bottom: 48px;
+}
+.depoimentos-titulo em { font-style: italic; color: var(--terra); }
+
+.depos-lista { display: flex; flex-direction: column; gap: 14px; }
+
+.depo-card {
+  background: var(--branco);
+  border: 1px solid var(--linha);
+  border-radius: 10px;
+  padding: 22px 20px;
+  border-left: 2px solid var(--mostarda);
+}
+
+.depo-texto {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 18px;
+  color: var(--texto);
+  line-height: 1.55;
+  margin-bottom: 12px;
+}
+
+.depo-autor {
+  font-size: 11px;
+  color: var(--texto2);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.6;
+}
+
+/* ══════════════════════════════
+   6 · CTA FINAL — terracota
+══════════════════════════════ */
+.cta-final {
+  background: #C8612A;
+  padding: 96px 32px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.cta-final::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 65% 55% at 50% 30%, rgba(255,255,255,0.07), transparent 65%);
+  pointer-events: none;
+}
+
+.cta-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 300;
+  font-size: clamp(72px, 22vw, 140px);
+  letter-spacing: 0.15em;
+  color: #FAFAF8;
+  display: block;
+  line-height: 1;
+  position: relative; z-index: 1;
+}
+
+.cta-divisor {
+  width: 1px;
+  height: 36px;
+  background: rgba(250,247,242,0.25);
+  margin: 20px auto;
+  position: relative; z-index: 1;
+}
+
+.cta-frase {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: clamp(17px, 3.5vw, 22px);
+  color: rgba(250,247,242,0.85);
+  margin-bottom: 40px;
+  position: relative; z-index: 1;
+}
+
+.cta-btn-wa {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  background: #FAFAF8;
+  color: var(--terra);
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 17px 36px;
+  border-radius: 2px;
+  position: relative; z-index: 1;
+  transition: background 0.2s, color 0.2s;
+  margin-bottom: 24px;
+}
+.cta-btn-wa:hover {
+  background: var(--texto);
+  color: #FAFAF8;
+}
+
+.cta-insta {
+  display: block;
+  font-size: 11px;
+  color: rgba(250,247,242,0.38);
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  position: relative; z-index: 1;
+  transition: color 0.2s;
+}
+.cta-insta:hover { color: rgba(250,247,242,0.75); }
+
+/* ── RODAPÉ ── */
+.rodape {
+  background: var(--branco);
+  border-top: 1px solid var(--linha);
+  padding: 28px 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.rodape-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 300;
+  font-size: 22px;
+  letter-spacing: 0.22em;
+  color: var(--texto);
+  opacity: 0.3;
+}
+
+.rodape-info {
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: var(--texto2);
+  opacity: 0.4;
+  text-align: right;
+  line-height: 1.6;
+}
+
+/* ── RESPONSIVO ── */
+@media (max-width: 480px) {
+  .hero, .manifesto, .colecao, .diferenciais, .depoimentos { padding-left: 24px; padding-right: 24px; }
+  .cta-final { padding: 80px 24px; }
+  .rodape { padding: 24px; }
+  .wa-fixo span { display: none; }
+  .wa-fixo { padding: 13px; border-radius: 50%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-scroll-linha { animation: none; }
+  *, *::before, *::after { transition: none !important; }
+}
+</style>
+</head>
+<body>
+
+<!-- WHATSAPP FIXO -->
+<a href="https://wa.me/5514996921631?text=Oi%21+Vi+a+LOR+e+quero+saber+mais+sobre+as+pe%C3%A7as" class="wa-fixo" target="_blank" rel="noopener" aria-label="Falar pelo WhatsApp">
+  <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+  <span>Falar pelo WhatsApp</span>
+</a>
+
+<!-- ══ 1 · HERO ══ -->
+<section class="hero" id="inicio">
+  <div class="hero-topo">
+    <span class="hero-label">Moda Fitness · Santa Cruz do Rio Pardo</span>
+    <a href="https://instagram.com/lor_modafitness" class="hero-insta" target="_blank" rel="noopener">@lor_modafitness</a>
+  </div>
+
+  <div class="hero-centro">
+    <span class="hero-logo">LOR</span>
+    <div class="hero-divisor"></div>
+    <span class="hero-tagline">Autocuidado pra vida real</span>
+    <a href="#colecao" class="hero-cta">Conhecer a coleção</a>
+  </div>
+
+  <div class="hero-base">
+    <span class="hero-cidade">Santa Cruz do Rio Pardo · SP<br>lor.br</span>
+    <div class="hero-scroll-linha"></div>
+  </div>
+</section>
+
+<!-- ══ 2 · MANIFESTO ══ -->
+<section class="manifesto" id="manifesto">
+  <span class="s-eyebrow">A mulher da LOR</span>
+  <div class="manifesto-titulo">A mulher da LOR não vive de promessas<br><em>Ela vive de processo</em></div>
+
+  <p class="manifesto-corpo">Esqueça o "antes e depois". O que realmente importa é o durante. É a mulher que equilibra mil papéis, que levanta cedo, corre, trabalha, cuida de todos — e, mesmo assim, não abre mão da sua hora sagrada.</p>
+
+  <p class="manifesto-corpo">A LOR foi feita para quem não espera o momento perfeito para se cuidar. Nós criamos para o agora, para o meio da jornada, onde a vida de verdade acontece.</p>
+
+  <p class="manifesto-corpo">Mais do que performance, conforto. Mais do que estilo, versatilidade para o seu dia todo: do treino ao mercado, da escola à reunião. Sem trocas, sem pausas.</p>
+
+  <div class="manifesto-frase">"Não é sobre onde você quer chegar.<br>É sobre quem você já está se tornando a cada dia."</div>
+</section>
+
+<!-- ══ 3 · COLEÇÃO ══ -->
+<section class="colecao" id="colecao">
+  <span class="s-eyebrow">Coleção Ritual</span>
+  <div class="colecao-titulo">Peças que <em>vestem o dia</em></div>
+  <p class="colecao-sub">Toque em qualquer peça para falar no WhatsApp · Atendimento pessoal</p>
+
+  <div class="colecao-grid">
+
+    <div class="peca-card">
+      <div class="peca-cor" style="background: linear-gradient(145deg, #8B3020, #A8391A);">
+        <span class="peca-badge">Legging</span>
+      </div>
+      <div class="peca-info">
+        <span class="peca-nome">Ferrugem</span>
+        <span class="peca-desc">Do treino ao mundo</span>
+        <span class="peca-preco">R$ 149</span>
+        <a href="https://wa.me/5514996921631?text=Oi%21+Quero+saber+mais+sobre+a+Legging+Ferrugem" class="peca-btn" target="_blank" rel="noopener">Quero essa</a>
+      </div>
+    </div>
+
+    <div class="peca-card">
+      <div class="peca-cor" style="background: linear-gradient(145deg, #556020, #6B7A2A);">
+        <span class="peca-badge">Legging</span>
+      </div>
+      <div class="peca-info">
+        <span class="peca-nome">Oliva</span>
+        <span class="peca-desc">Do treino ao mundo</span>
+        <span class="peca-preco">R$ 149</span>
+        <a href="https://wa.me/5514996921631?text=Oi%21+Quero+saber+mais+sobre+a+Legging+Oliva" class="peca-btn" target="_blank" rel="noopener">Quero essa</a>
+      </div>
+    </div>
+
+    <div class="peca-card">
+      <div class="peca-cor" style="background: linear-gradient(145deg, #541F2C, #6B2737);">
+        <span class="peca-badge">Legging</span>
+      </div>
+      <div class="peca-info">
+        <span class="peca-nome">Vinho</span>
+        <span class="peca-desc">Do treino ao mundo</span>
+        <span class="peca-preco">R$ 149</span>
+        <a href="https://wa.me/5514996921631?text=Oi%21+Quero+saber+mais+sobre+a+Legging+Vinho" class="peca-btn" target="_blank" rel="noopener">Quero essa</a>
+      </div>
+    </div>
+
+    <div class="peca-card">
+      <div class="peca-cor" style="background: linear-gradient(145deg, #12363E, #1A4A52);">
+        <span class="peca-badge">Top</span>
+      </div>
+      <div class="peca-info">
+        <span class="peca-nome">Petróleo</span>
+        <span class="peca-desc">Acompanha qualquer legging</span>
+        <span class="peca-preco">R$ 99</span>
+        <a href="https://wa.me/5514996921631?text=Oi%21+Quero+saber+mais+sobre+o+Top+Petr%C3%B3leo" class="peca-btn" target="_blank" rel="noopener">Quero essa</a>
+      </div>
+    </div>
+
+    <div class="peca-card">
+      <div class="peca-cor" style="background: linear-gradient(145deg, #521F48, #6B2A5C);">
+        <span class="peca-badge">Top</span>
+      </div>
+      <div class="peca-info">
+        <span class="peca-nome">Ameixa</span>
+        <span class="peca-desc">Acompanha qualquer legging</span>
+        <span class="peca-preco">R$ 99</span>
+        <a href="https://wa.me/5514996921631?text=Oi%21+Quero+saber+mais+sobre+o+Top+Ameixa" class="peca-btn" target="_blank" rel="noopener">Quero essa</a>
+      </div>
+    </div>
+
+    <div class="peca-card" style="border-color: rgba(200,146,10,0.25);">
+      <div class="peca-cor" style="background: linear-gradient(145deg, #C8612A, #E07030); display:flex; align-items:center; justify-content:center; flex-direction:column; gap:5px;">
+        <span style="font-family:'Cormorant Garamond',serif; font-size:26px; font-weight:300; color:#FAFAF8; letter-spacing:0.15em;">LOR</span>
+        <span style="font-size:8px; letter-spacing:0.22em; text-transform:uppercase; color:rgba(250,247,242,0.7);">Kit Conjunto</span>
+      </div>
+      <div class="peca-info">
+        <span class="peca-nome" style="color:var(--terra);">Top + Legging</span>
+        <span class="peca-desc">Escolha sua combinação</span>
+        <span class="peca-preco">R$ 229</span>
+        <a href="https://wa.me/5514996921631?text=Oi%21+Tenho+interesse+no+Kit+Conjunto+da+LOR" class="peca-btn" style="border-color:rgba(200,97,42,0.3); color:var(--terra);" target="_blank" rel="noopener">Montar meu kit</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══ 4 · DIFERENCIAIS ══ -->
+<section class="diferenciais" id="diferenciais">
+  <span class="s-eyebrow">Por que a LOR</span>
+  <div class="diferenciais-titulo">Porque a vida real não precisa<br>de mais <em>cobranças</em></div>
+
+  <div class="pilares">
+    <div class="pilar">
+      <span class="pilar-num">1</span>
+      <div class="pilar-conteudo">
+        <span class="pilar-nome">Tecnologia que te entende</span>
+        <p class="pilar-desc">Não transparece, não desbota, não deforma. A LOR é feita para durar. Lava, seca e está pronta para o próximo desafio. Zero surpresas, 100% confiança.</p>
+      </div>
+    </div>
+    <div class="pilar">
+      <span class="pilar-num">2</span>
+      <div class="pilar-conteudo">
+        <span class="pilar-nome">O caimento da sua melhor versão</span>
+        <p class="pilar-desc">Afina sem apertar. Sustenta sem comprimir. Nossas peças foram desenhadas para abraçar o corpo que você tem hoje, respeitando cada curva da sua história.</p>
+      </div>
+    </div>
+    <div class="pilar">
+      <span class="pilar-num">3</span>
+      <div class="pilar-conteudo">
+        <span class="pilar-nome">Paleta com propósito</span>
+        <p class="pilar-desc">Cores pensadas para valorizar você. Tons que trazem segurança onde você precisa e presença onde você quer brilhar. Roupas que não pedem desculpas por ocupar espaço.</p>
+      </div>
+    </div>
+    <div class="pilar">
+      <span class="pilar-num">4</span>
+      <div class="pilar-conteudo">
+        <span class="pilar-nome">O seu momento, sem pressão</span>
+        <p class="pilar-desc">Aqui, o discurso é outro. Não vendemos "transformação de corpo", entregamos o suporte para o seu ritual de autocuidado. Menos foco no resultado final, mais foco em como você se sente no caminho.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 5 · DEPOIMENTOS ══ -->
+<section class="depoimentos" id="depoimentos">
+  <span class="s-eyebrow">Clientes reais</span>
+  <div class="depoimentos-titulo">Elas já estão <em>no caminho</em></div>
+
+  <div class="depos-lista">
+    <div class="depo-card">
+      <p class="depo-texto">"Coloquei de manhã e não quis mais tirar. Fui ao treino, busquei meu filho na escola e ainda fui ao mercado — tudo com a mesma roupa."</p>
+      <span class="depo-autor">Ana · Ourinhos</span>
+    </div>
+    <div class="depo-card">
+      <p class="depo-texto">"Nunca me senti tão confortável. A cor é linda de verdade, não é aquele verde desbotado de sempre. Me sinto bem antes mesmo de entrar na academia."</p>
+      <span class="depo-autor">Camila · Santa Cruz do Rio Pardo</span>
+    </div>
+    <div class="depo-card">
+      <p class="depo-texto">"O atendimento é diferente. Ela conversa com você, entende o que você precisa. Não é só venda — é cuidado mesmo."</p>
+      <span class="depo-autor">Fernanda · Piraju</span>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 6 · CTA FINAL ══ -->
+<section class="cta-final" id="contato">
+  <span class="cta-logo">LOR</span>
+  <div class="cta-divisor"></div>
+  <p class="cta-frase">Autocuidado pra vida real começa aqui</p>
+
+  <br>
+
+  <a href="https://wa.me/5514996921631?text=Oi%21+Vi+a+LOR+e+quero+saber+mais+sobre+as+pe%C3%A7as" class="cta-btn-wa" target="_blank" rel="noopener">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+    </svg>
+    Falar pelo WhatsApp
+  </a>
+
+  <br><br>
+
+  <a href="https://instagram.com/lor_modafitness" class="cta-insta" target="_blank" rel="noopener">@lor_modafitness no Instagram</a>
+</section>
+
+<!-- RODAPÉ -->
+<footer class="rodape">
+  <span class="rodape-logo">LOR</span>
+  <span class="rodape-info">Santa Cruz do Rio Pardo · SP<br>lor.br · 2025</span>
+</footer>
+
+</body>
+</html>
